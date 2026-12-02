@@ -246,6 +246,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  margin-left: auto;
 }
 
 .pill {
@@ -1233,11 +1234,12 @@ html.js .reveal.is-in {
   .job { grid-template-columns: 1fr; gap: 0.7rem; }
   .job-meta {
     display: flex;
-    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.4rem 1rem;
+    justify-content: space-between;
+    gap: 1rem;
     padding: 0;
   }
+  .job-place { text-align: right; }
   .edu { grid-template-columns: 1fr; }
   .stacks { grid-template-columns: 1fr; }
 }
@@ -1276,21 +1278,33 @@ html.js .reveal.is-in {
     font-size: 1.05rem;
     border-radius: 8px;
   }
+  .nav { padding-left: calc(var(--gutter) - 0.35rem); }
   .nav a::after { display: none; }
   .nav a[aria-current] { color: var(--violet); }
 }
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
+  .bar-in { gap: 0.5rem; }
   .hero { padding-top: 1.5rem; }
   .hero-name { font-size: clamp(2.85rem, 15.9vw, 6rem); }
   .kicker--end { display: none; }
   .badge { width: 72px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stat { padding: 1rem 1rem 0.1rem 0; }
-  .stat:nth-child(even) { border-right: 0; }
-  .stat:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 0.9rem; }
-  .stat-num { font-size: 1.9rem; }
+  .stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.9rem 0.9rem 0 0;
+    border-right: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+  }
+  .stat + .stat { padding-left: 0; }
+  .stat:nth-child(-n+2) { border-top: 0; }
+  .stat:nth-child(even) { border-right: 0; padding-right: 0; padding-left: 0.9rem; }
+  .stat-num { min-width: 0; font-size: 1.9rem; }
+  .card, .mini, .job-card, .stack-card { border-radius: 18px; }
+  .card-link, .mini, .job-card, .stack-card { padding: 1.15rem; }
   .mini-grid { grid-template-columns: 1fr; }
   .contact-title { gap: 0.05em 0.7rem; }
   .contact-foot { flex-direction: column; align-items: flex-start; }
