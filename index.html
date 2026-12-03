@@ -193,10 +193,20 @@
     ============================================================= -->
     <section class="sec" id="work">
       <div class="wrap">
-        <header class="sec-head reveal">
+        <header class="sec-head sec-head--rail reveal">
           <h2 class="sec-title">Selected work</h2>
+          <div class="rail-nav">
+            <button class="rail-btn" type="button" data-rail-prev aria-label="Previous project">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+            </button>
+            <button class="rail-btn" type="button" data-rail-next aria-label="Next project">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+          <p class="rail-hint">Swipe for more <span aria-hidden="true">&rarr;</span></p>
         </header>
 
+        <div class="rail">
         <div class="cards">
 
           <article class="card card--coral reveal">
@@ -224,7 +234,7 @@
             <a class="card-link" href="https://swaccha-parisara.vercel.app/" target="_blank" rel="noopener noreferrer">
               <div class="card-top">
                 <span class="card-index">02</span>
-                <span class="card-year">2025</span>
+                <span class="card-year">2026</span>
               </div>
               <h3 class="card-title">Swaccha Parisara</h3>
               <p class="card-desc">
@@ -245,7 +255,7 @@
             <a class="card-link" href="https://hotel-ai-assistant-one.vercel.app" target="_blank" rel="noopener noreferrer">
               <div class="card-top">
                 <span class="card-index">03</span>
-                <span class="card-year">2025</span>
+                <span class="card-year">2026</span>
               </div>
               <h3 class="card-title">Hotel Guest Assistant</h3>
               <p class="card-desc">
@@ -263,19 +273,21 @@
           </article>
 
           <article class="card card--amber reveal" style="--d:.08s">
-            <a class="card-link" href="https://food-sharing-auth-ee4f1.web.app/" target="_blank" rel="noopener noreferrer">
+            <a class="card-link" href="https://github.com/pavithrabhat9/multi-source-rag-chat" target="_blank" rel="noopener noreferrer">
               <div class="card-top">
                 <span class="card-index">04</span>
-                <span class="card-year">2024</span>
+                <span class="card-year">2026</span>
               </div>
-              <h3 class="card-title">ShareBite</h3>
+              <h3 class="card-title">Multi-source RAG chat</h3>
               <p class="card-desc">
-                Donors post surplus food, nearby recipients request it, and listings carry an urgency
-                marker as the expiry time approaches. Auth, listings and requests run on Firebase.
+                Answers questions across PDFs, web pages, YouTube transcripts and plain text, with every
+                claim cited back to the file, page or URL it came from. Local bge-small embeddings and
+                Qdrant filters handle the retrieval, and an eval script scores ten questions so I can
+                tell whether a change actually helped.
               </p>
               <div class="card-foot">
-                <span class="card-tags">React &middot; Tailwind &middot; Firebase</span>
-                <span class="card-go">Live site
+                <span class="card-tags">Python &middot; Qdrant &middot; LangChain</span>
+                <span class="card-go">Source
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20 19 4M9 4h10v10" /></svg>
                 </span>
               </div>
@@ -283,37 +295,38 @@
           </article>
 
         </div>
+        </div>
 
         <div class="more">
           <h3 class="more-title reveal">Also on GitHub</h3>
           <ul class="mini-grid">
 
             <li class="mini reveal">
-              <p class="mini-tag">RAG &middot; Python</p>
-              <h4>Multi-source RAG chat</h4>
-              <p class="mini-desc">Answers across PDFs, web pages, YouTube transcripts and text files with citations to the file, page or URL. Local bge-small embeddings, Qdrant filters, optional reranking, and an eval script scoring ten questions.</p>
-              <a class="mini-link" href="https://github.com/pavithrabhat9/multi-source-rag-chat" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&#8599;</span></a>
-            </li>
-
-            <li class="mini reveal" style="--d:.06s">
               <p class="mini-tag">Android &middot; Kotlin</p>
               <h4>StreeRaksha</h4>
               <p class="mini-desc">Safety app: one-tap SOS that sends live location by SMS, a siren, one-click helpline calls, nearby police and hospital lookup, and hidden-camera detection.</p>
               <a class="mini-link" href="https://github.com/pavithrabhat9/StreeRaksha" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&#8599;</span></a>
             </li>
 
-            <li class="mini reveal" style="--d:.12s">
+            <li class="mini reveal" style="--d:.06s">
               <p class="mini-tag">LangChain &middot; Gemini</p>
               <h4>Gemini LangChain RAG</h4>
               <p class="mini-desc">Ingests PDFs, chunks and embeds them with Gemini embeddings into ChromaDB, then answers questions through a LangChain chatbot.</p>
               <a class="mini-link" href="https://github.com/pavithrabhat9/RAG-Gemeni-LangChain" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&#8599;</span></a>
             </li>
 
-            <li class="mini reveal" style="--d:.18s">
+            <li class="mini reveal" style="--d:.12s">
               <p class="mini-tag">Node &middot; Socket.io</p>
               <h4>Nexus</h4>
               <p class="mini-desc">Social platform with posts, a follower graph, image and video uploads, and real-time chat and notifications over Socket.io.</p>
               <a class="mini-link" href="https://github.com/pavithrabhat9/social-media" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&#8599;</span></a>
+            </li>
+
+            <li class="mini reveal" style="--d:.18s">
+              <p class="mini-tag">React &middot; Firebase</p>
+              <h4>ShareBite</h4>
+              <p class="mini-desc">Donors post surplus food, nearby recipients request it, and listings carry an urgency marker as the expiry time approaches. Auth, listings and requests run on Firebase.</p>
+              <a class="mini-link" href="https://food-sharing-auth-ee4f1.web.app/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">&#8599;</span></a>
             </li>
 
           </ul>

@@ -597,14 +597,13 @@ a { color: inherit; }
    Tapes
    ========================================================================== */
 
+/* Skills ticker: a loud row of display type and a quiet tracked row beneath it. */
 .tapes {
   overflow: hidden;
-  background: var(--paper-2);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0 1.15rem;
 }
-.tape { overflow: hidden; padding: 0.72rem 0; }
-.tape--a { border-bottom: 1px solid var(--line); }
+.tape { overflow: hidden; padding: 0.34rem 0; }
+.tape--b { padding-top: 0.1rem; }
 
 .tape-track {
   display: flex;
@@ -625,20 +624,33 @@ a { color: inherit; }
   list-style: none;
 }
 .tape-set li {
-  margin-right: 1.35rem;
+  margin-right: 1rem;
   font-family: var(--font-display);
-  font-size: clamp(1.02rem, 1.5vw, 1.32rem);
+  font-size: clamp(1.02rem, 1.7vw, 1.34rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+  color: var(--ink);
 }
 .tape-set li.star {
-  font-size: 0.72em;
-  color: var(--coral);
+  font-size: 0.62em;
+  color: var(--violet);
   transform: rotate(12deg);
 }
-.tape--b .tape-set li { color: var(--violet); }
-.tape--b .tape-set li.star { color: var(--amber); }
+/* The lower row is the whisper to the upper row's voice: small, tracked, greyed. */
+.tape--b .tape-set li {
+  margin-right: 1.55rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.72rem, 1vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(21, 19, 28, 0.46);
+}
+.tape--b .tape-set li.star {
+  font-size: 0.8em;
+  color: rgba(255, 92, 57, 0.55);
+}
 
 @keyframes slide { to { transform: translateX(-50%); } }
 
@@ -661,6 +673,55 @@ a { color: inherit; }
 .sec-head {
   margin-bottom: clamp(2rem, 4vw, 3.2rem);
 }
+.sec-head--rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.9rem 1.5rem;
+}
+
+.rail-nav { display: none; gap: 0.4rem; }
+.rail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.rail-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rail-btn:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-2);
+}
+.rail-btn:disabled { opacity: 0.3; cursor: default; }
+.rail-btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+
+.rail-hint {
+  display: none;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
 .sec-title {
   margin: 0;
   font-size: clamp(2.25rem, 5.6vw, 4.4rem);
@@ -677,6 +738,30 @@ a { color: inherit; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.7rem, 1.6vw, 1.1rem);
 }
+
+.rail { position: relative; }
+.rail::before,
+.rail::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0.85rem;
+  width: 3.4rem;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+}
+.rail::before {
+  left: 0;
+  background: linear-gradient(to right, var(--paper), rgba(247, 243, 236, 0));
+}
+.rail::after {
+  right: 0;
+  background: linear-gradient(to left, var(--paper), rgba(247, 243, 236, 0));
+}
+.rail.can-prev::before,
+.rail.can-next::after { opacity: 1; }
 
 .card {
   --glow: rgba(255, 92, 57, 0.3);
@@ -1229,7 +1314,26 @@ html.js .reveal.is-in {
     align-items: start;
     gap: 1.4rem;
   }
-  .cards { grid-template-columns: 1fr; }
+  /* Selected work turns into one swipeable row on phones and tablets. */
+  .cards {
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.4rem 0 0.7rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(21, 19, 28, 0.22) transparent;
+  }
+  .cards::-webkit-scrollbar { height: 4px; }
+  .cards::-webkit-scrollbar-track { background: transparent; }
+  .cards::-webkit-scrollbar-thumb {
+    background: rgba(21, 19, 28, 0.18);
+    border-radius: 99px;
+  }
+  .card { flex: 0 0 min(82vw, 22rem); scroll-snap-align: start; }
+  .rail-nav { display: flex; }
   .card-link { min-height: 0; }
   .job { grid-template-columns: 1fr; gap: 0.7rem; }
   .job-meta {
@@ -1303,6 +1407,11 @@ html.js .reveal.is-in {
   .stat:nth-child(-n+2) { border-top: 0; }
   .stat:nth-child(even) { border-right: 0; padding-right: 0; padding-left: 0.9rem; }
   .stat-num { min-width: 0; font-size: 1.9rem; }
+  .card { flex-basis: min(76vw, 19rem); }
+  .rail-nav { display: none; }
+  .rail-hint { display: block; }
+  .rail::before,
+  .rail::after { display: none; }
   .card, .mini, .job-card, .stack-card { border-radius: 18px; }
   .card-link, .mini, .job-card, .stack-card { padding: 1.15rem; }
   .mini-grid { grid-template-columns: 1fr; }

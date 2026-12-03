@@ -195,6 +195,51 @@
     });
   });
 
+  /* ---------- sideways work rail ---------- */
+  var rail = document.querySelector('.rail');
+  var railCards = rail && rail.querySelector('.cards');
+
+  if (railCards) {
+    var railPrev = document.querySelector('[data-rail-prev]');
+    var railNext = document.querySelector('[data-rail-next]');
+
+    var railStep = function () {
+      var card = railCards.querySelector('.card');
+      var gap = parseFloat(window.getComputedStyle(railCards).columnGap) || 16;
+      return card ? card.getBoundingClientRect().width + gap : railCards.clientWidth * 0.8;
+    };
+
+    var syncRail = function () {
+      var max = railCards.scrollWidth - railCards.clientWidth - 2;
+      var x = railCards.scrollLeft;
+      rail.classList.toggle('can-prev', x > 4);
+      rail.classList.toggle('can-next', x < max);
+      if (railPrev) railPrev.disabled = x <= 4;
+      if (railNext) railNext.disabled = x >= max;
+    };
+
+    var nudge = function (direction) {
+      railCards.scrollBy({
+        left: direction * railStep(),
+        behavior: reduce.matches ? 'auto' : 'smooth'
+      });
+    };
+
+    if (railPrev) {
+      railPrev.addEventListener('click', function () { nudge(-1); });
+    }
+    if (railNext) {
+      railNext.addEventListener('click', function () { nudge(1); });
+    }
+
+    railCards.addEventListener('scroll', syncRail, { passive: true });
+    window.addEventListener('resize', function () {
+      window.requestAnimationFrame(syncRail);
+    });
+    syncRail();
+    window.requestAnimationFrame(syncRail);
+  }
+
   /* ---------- cursor follower ---------- */
   var cursor = document.querySelector('.cursor');
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
